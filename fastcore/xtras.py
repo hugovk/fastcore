@@ -634,9 +634,9 @@ def console_help(
     libname:str):  # name of library for console script listing
     "Show help for all console scripts from `libname`"
     from fastcore.style import S
-    from pkg_resources import iter_entry_points as ep
-    for e in ep('console_scripts'): 
-        if e.module_name == libname or e.module_name.startswith(libname+'.'): 
+    from importlib.metadata import entry_points
+    for e in entry_points(group='console_scripts'):
+        if e.module == libname or e.module.startswith(libname+'.'):
             nm = S.bold.light_blue(e.name)
             print(f'{nm:45}{e.load().__doc__}')
 
